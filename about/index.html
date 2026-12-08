@@ -13,18 +13,18 @@ a{color:var(--acc)}.card{background:var(--card);border:1px solid var(--line);bor
 @media(prefers-color-scheme:dark){.btn{color:#0b1220}}
 </style>
 <!--SITEKIT:HEAD:START-->
-<meta name="description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.">
+<meta name="description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the FDIC national average CD rates. Updated every business day.">
 <link rel="canonical" href="https://treasury-yield-tracker.pages.dev/about/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Treasury Yield Tracker">
 <meta property="og:title" content="About | Treasury Yield Tracker">
-<meta property="og:description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.">
+<meta property="og:description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the FDIC national average CD rates. Updated every business day.">
 <meta property="og:url" content="https://treasury-yield-tracker.pages.dev/about/">
 <meta property="og:image" content="https://treasury-yield-tracker.pages.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About | Treasury Yield Tracker">
-<meta name="twitter:description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.">
+<meta name="twitter:description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the FDIC national average CD rates. Updated every business day.">
 <meta name="theme-color" content="#0b7a6e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FCSZXNRKFS"></script>
@@ -43,10 +43,10 @@ a{color:var(--acc)}.card{background:var(--card);border:1px solid var(--line);bor
 <main>
 <h1>About Treasury Yield Tracker</h1>
 
-<p>Treasury Yield Tracker shows the official U.S. Treasury par yield curve for every maturity from 1 month to 30 years, how it has moved over the past day, month and year, and what that means for savers.</p><p>It also tracks the current Series I savings bond rate and compares Treasuries with top nationally available CD rates and the FDIC national averages, with calculators for what your money would earn.</p>
+<p>Treasury Yield Tracker shows the official U.S. Treasury par yield curve for every maturity from 1 month to 30 years, how it has moved over the past day, month and year, and what that means for savers.</p><p>It also tracks the current Series I savings bond rate and compares Treasuries with the FDIC national average CD rates, with calculators for what your money would earn.</p>
 <h2>Where the data comes from</h2>
-<ul><li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" rel="noopener">U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates</a> — official yields, public domain</li><li><a href="https://fred.stlouisfed.org/" rel="noopener">FRED, Federal Reserve Bank of St. Louis</a> — fed funds target range, EFFR, SOFR, 10-year TIPS yield and breakeven inflation, FDIC national CD rates</li><li><a href="https://www.treasurydirect.gov/savings-bonds/i-bonds/i-bonds-interest-rates/" rel="noopener">TreasuryDirect</a> — Series I savings bond rates (updated by hand each May 1 and Nov 1)</li><li><a href="https://fininfoblog.com/best-cd-rates/" rel="noopener">Bank websites via fininfoblog.com and bythemath.com</a> — top CD APYs (dated snapshot; confirm with the bank)</li></ul>
-<p class="mut">Treasury yields and the related rates refresh automatically every weekday evening after Treasury publishes the day&#x27;s curve. The I-bond rate is updated each May 1 and November 1, and the top CD rates show the date they were checked.</p>
+<ul><li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" rel="noopener">U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates</a> — official nominal yields (U.S. government data)</li><li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve" rel="noopener">U.S. Department of the Treasury, Daily Treasury Par Real Yield Curve Rates</a> — 10-year TIPS yield; the 10-year breakeven is computed as nominal minus real 10-year</li><li><a href="https://www.newyorkfed.org/markets/reference-rates" rel="noopener">Federal Reserve Bank of New York, reference rates</a> — fed funds target range, EFFR, SOFR (NY Fed Terms of Use, business use allowed with the required notice)</li><li><a href="https://www.fdic.gov/national-rates-and-rate-caps" rel="noopener">FDIC, National Rates and Rate Caps</a> — FDIC national average CD rates</li><li><a href="https://fiscaldata.treasury.gov/datasets/i-bonds-interest-rates/" rel="noopener">U.S. Treasury Fiscal Data, I Bonds Interest Rates</a> — Series I savings bond rates; Fiscal Data says its data may be used for commercial purposes</li></ul>
+<p class="mut">Treasury yields, the related rates, the FDIC national CD averages and the I-bond rate refresh automatically every weekday evening after Treasury publishes the day&#x27;s curve. The I-bond rate itself changes only on May 1 and November 1.</p>
 <h2>Accuracy and corrections</h2>
 <p>We show figures as the official sources publish them and never add made-up numbers. Sources can revise their data, so always confirm anything important with the original source linked above. Educational information only, not financial advice. Rates change daily; verify before buying.</p>
 <p>Spotted a mistake? <a href="/contact/">Tell us</a> and we will fix it.</p>
@@ -54,7 +54,7 @@ a{color:var(--acc)}.card{background:var(--card);border:1px solid var(--line);bor
 <p>Treasury Yield Tracker is published by DRV Staffing LLC. It is free to use, needs no account, and is supported by advertising.</p>
 
 </main>
-<!--SITEKIT:FOOT:START--><footer class="sk-foot" aria-label="Site links"><nav><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav><p>&copy; 2026 DRV Staffing LLC. Data: U.S. Treasury, FRED, TreasuryDirect. Not financial advice.</p></footer><script>(function(){var F='__skv';function sync(t){try{t[F]=t.value}catch(e){}}
+<!--SITEKIT:FOOT:START--><footer class="sk-foot" aria-label="Site links"><nav><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav><p>&copy; 2026 DRV Staffing LLC. Data: U.S. Treasury, Federal Reserve Bank of New York, FDIC. Not financial advice.</p></footer><script>(function(){var F='__skv';function sync(t){try{t[F]=t.value}catch(e){}}
 document.addEventListener('input',function(e){sync(e.target)},true);
 document.addEventListener('change',function(e){var t=e.target;if(!t||t.tagName==='SELECT'||!('value' in t))return;if(t[F]!==t.value){sync(t);t.dispatchEvent(new Event('input',{bubbles:true}))}},true);
 function replay(){var els=document.querySelectorAll('input,select,textarea');for(var i=0;i<els.length;i++){var t=els[i],d=false;

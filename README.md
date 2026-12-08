@@ -1,6 +1,6 @@
 # Treasury Yield Tracker
 
-Today's U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.
+Today's U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the FDIC national average CD rates. Updated every business day.
 
 - Live: https://treasury-yield-tracker.pages.dev/  (Cloudflare Pages project `treasury-yield-tracker`, account c52d4a99df796c54e477605f02dbfcf8)
 - Owner: DRV Staffing LLC (Daniel Vahab). Cost: $0 (GitHub Actions free minutes + Cloudflare Pages free tier).
@@ -18,11 +18,12 @@ Today's U.S. Treasury yields from 1 month to 30 years, the yield curve versus a 
 
 ## Data sources
 - [U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve): official yields, public domain
-- [FRED, Federal Reserve Bank of St. Louis](https://fred.stlouisfed.org/): fed funds target range, EFFR, SOFR, 10-year TIPS yield and breakeven inflation, FDIC national CD rates
-- [TreasuryDirect](https://www.treasurydirect.gov/savings-bonds/i-bonds/i-bonds-interest-rates/): Series I savings bond rates (updated by hand each May 1 and Nov 1)
-- [Bank websites via fininfoblog.com and bythemath.com](https://fininfoblog.com/best-cd-rates/): top CD APYs (dated snapshot; confirm with the bank)
+- [U.S. Department of the Treasury, Daily Treasury Par Real Yield Curve Rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve): 10-year TIPS yield (breakeven = nominal minus real 10-year)
+- [Federal Reserve Bank of New York, reference rates](https://www.newyorkfed.org/markets/reference-rates): fed funds target range, EFFR, SOFR (the page carries the NY Fed required notice)
+- [FDIC, National Rates and Rate Caps](https://www.fdic.gov/national-rates-and-rate-caps): FDIC national average CD rates
+- [U.S. Treasury Fiscal Data, I Bonds Interest Rates](https://fiscaldata.treasury.gov/datasets/i-bonds-interest-rates/): Series I savings bond rates (automatic)
 
-**Updated by hand:** the I-bond rate (`IBOND` in `index.html`, every May 1 and Nov 1; the page shows a notice once the period has passed) and the top CD APYs (`CDS`, with the date checked).
+**Nothing is updated by hand:** the I-bond rate now comes from Treasury Fiscal Data on every run. FRED, TreasuryDirect and the third-party CD roundups were removed on 2026-12-08 because their terms restrict commercial/ad-supported reuse.
 
 ## One-time setup (already done unless noted)
 1. Cloudflare Pages project `treasury-yield-tracker` exists; first deploy was made from the command line.
@@ -52,7 +53,7 @@ Review steps:
 6. Review takes days to a few weeks. Keep the About, Privacy and Contact pages live, and never click your own ads.
 7. Optional: create display ad units and paste their slot IDs into `"adsense_slots"` to fill the marked slots.
 
-**Content note:** the top CD APYs are a dated snapshot gathered from third-party rate roundups; they go stale and should be re-checked or removed. The page is educational and says it is not financial advice.
+**Content note:** the CD comparison uses the FDIC national average CD rates (automatic). The page is educational and says it is not financial advice.
 
 ## Analytics, search and monitoring
 - GA4 property 568151065, web stream 16502922204, measurement ID G-FCSZXNRKFS (`ga4_id` in `site.config.json`).

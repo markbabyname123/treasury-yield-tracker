@@ -34,22 +34,22 @@ details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer
 a{color:var(--teal);font-weight:650}.sources{font-size:13px;color:var(--mut)}footer{color:var(--mut);font-size:13px;padding:8px 2px}
 @media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.grid2,.steps{grid-template-columns:1fr}section{padding:18px 14px}th,td{padding:9px 4px;font-size:13px}.hideM{display:none}}
 </style><!--SITEKIT:HEAD:START-->
-<meta name="description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.">
+<meta name="description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the FDIC national average CD rates. Updated every business day.">
 <link rel="canonical" href="https://treasury-yield-tracker.pages.dev/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Treasury Yield Tracker">
 <meta property="og:title" content="Treasury Yield and I-Bond Rate Tracker">
-<meta property="og:description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.">
+<meta property="og:description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the FDIC national average CD rates. Updated every business day.">
 <meta property="og:url" content="https://treasury-yield-tracker.pages.dev/">
 <meta property="og:image" content="https://treasury-yield-tracker.pages.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Treasury Yield and I-Bond Rate Tracker">
-<meta name="twitter:description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.">
+<meta name="twitter:description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the FDIC national average CD rates. Updated every business day.">
 <meta name="theme-color" content="#0b7a6e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Treasury Yield Tracker", "url": "https://treasury-yield-tracker.pages.dev/", "description": "Today's U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.", "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "DRV Staffing LLC", "email": "daniel@drvstaffing.com"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Treasury Yield Tracker", "url": "https://treasury-yield-tracker.pages.dev/", "description": "Today's U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": "2026-12-08", "isBasedOn": ["https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve", "https://fred.stlouisfed.org/", "https://www.treasurydirect.gov/savings-bonds/i-bonds/i-bonds-interest-rates/", "https://fininfoblog.com/best-cd-rates/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Treasury Yield Tracker", "url": "https://treasury-yield-tracker.pages.dev/", "description": "Today's U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the FDIC national average CD rates. Updated every business day.", "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "DRV Staffing LLC", "email": "daniel@drvstaffing.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Treasury Yield Tracker", "url": "https://treasury-yield-tracker.pages.dev/", "description": "Today's U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the FDIC national average CD rates. Updated every business day.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": "2026-12-08", "isBasedOn": ["https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve", "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve", "https://www.newyorkfed.org/markets/reference-rates", "https://www.fdic.gov/national-rates-and-rate-caps", "https://fiscaldata.treasury.gov/datasets/i-bonds-interest-rates/"]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FCSZXNRKFS"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FCSZXNRKFS');</script>
 <!-- AdSense is OFF: paste your publisher ID (ca-pub-...) into "adsense_client" in site.config.json and the build adds the AdSense script here. -->
@@ -65,7 +65,7 @@ a{color:var(--teal);font-weight:650}.sources{font-size:13px;color:var(--mut)}foo
 <header class="hero">
 <div class="kicker">Treasury yields · I-bonds · CDs</div>
 <h1 id="heroH1">The 10-year pays 5.01%. New I-bonds pay 5.51%.</h1>
-<p class="lede">A dated snapshot of the U.S. Treasury par yield curve, the current Series I savings bond rate, and how both stack up against the best nationally available CDs — with calculators to run your own amount.</p>
+<p class="lede">A dated snapshot of the U.S. Treasury par yield curve, the current Series I savings bond rate, and how both stack up against the FDIC national average CD rates — with calculators to run your own amount.</p>
 <span class="asof" id="asof">Snapshot: Dec 8, 2026 · Yields at Dec 7, 2026 close · I-bond rate for Nov 1, 2026–Apr 30, 2027</span>
 </header>
 
@@ -101,7 +101,6 @@ a{color:var(--teal);font-weight:650}.sources{font-size:13px;color:var(--mut)}foo
 <li><b>Locked for 12 months</b> — you cannot redeem in the first year.</li>
 <li>Redeem before 5 years and you <b>forfeit the last 3 months of interest</b>.</li>
 <li id="ibOlder"></li>
-<li id="ibEE"></li>
 </ul>
 <div class="calc"><label for="amt1">What would you earn in the first 6 months?</label>
 <input id="amt1" type="number" inputmode="decimal" min="25" max="10000" step="50" value="10000">
@@ -121,8 +120,8 @@ a{color:var(--teal);font-weight:650}.sources{font-size:13px;color:var(--mut)}foo
 <section aria-labelledby="cd">
 <h2 id="cd">Treasuries vs I-bonds vs CDs</h2>
 <p class="sub" id="cdSub"></p>
-<table class="compare" aria-label="CD rate comparison"><thead><tr><th>Term</th><th>Top CD APY</th><th>Provider</th><th class="hideM">FDIC avg</th><th>Treasury</th></tr></thead><tbody id="cdBody"></tbody></table>
-<p class="note">CD minimums vary (Sallie Mae $2,500). Treasury yields are par yields at the latest close, not APYs; Treasury interest is exempt from state and local income tax, CD interest is not. Confirm any CD rate on the bank's own site before opening — rates change often.</p>
+<table class="compare" aria-label="CD rate comparison"><thead><tr><th>Term</th><th>FDIC national average</th><th>Treasury</th></tr></thead><tbody id="cdBody"></tbody></table>
+<p class="note">The FDIC national average is the deposit-weighted average rate paid by insured banks and credit unions, published monthly by the FDIC; individual banks can pay more or less. Treasury yields are par yields at the latest close, not APYs; Treasury interest is exempt from state and local income tax, CD interest is not.</p>
 <div class="calc"><label for="amt2">Compare one year of earnings on</label>
 <input id="amt2" type="number" inputmode="decimal" min="0" step="500" value="10000">
 <table aria-label="Earnings comparison"><tbody id="earn"></tbody></table>
@@ -140,22 +139,17 @@ a{color:var(--teal);font-weight:650}.sources{font-size:13px;color:var(--mut)}foo
 
 <p class="sources"><b>Sources:</b>
 <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">U.S. Treasury daily par yield curve rates</a> ·
-<a href="https://fred.stlouisfed.org/">FRED, Federal Reserve Bank of St. Louis</a> (fed funds target, EFFR, SOFR, 10-year TIPS yield and breakeven, FDIC national CD rates) ·
-<a href="https://www.treasurydirect.gov/savings-bonds/i-bonds/i-bonds-interest-rates/">TreasuryDirect I-bond rates</a> ·
-<a href="https://fininfoblog.com/best-cd-rates/">Top CD APYs</a> ·
-<a href="https://bythemath.com/studies/fdic-average-vs-best-rates/">FDIC average vs best CD rates</a></p>
+<a href="https://www.newyorkfed.org/markets/reference-rates">Federal Reserve Bank of New York</a> (fed funds target range, EFFR, SOFR) ·
+<a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve">U.S. Treasury daily par real yield curve</a> (10-year TIPS yield; breakeven = nominal minus real 10-year) ·
+<a href="https://www.fdic.gov/national-rates-and-rate-caps">FDIC national rates</a> (national average CD rates) ·
+<a href="https://fiscaldata.treasury.gov/datasets/i-bonds-interest-rates/">Treasury Fiscal Data: I Bonds Interest Rates</a></p>
+<p class="note nyfed-notice">The fed funds target range, EFFR and SOFR data are subject to the Terms of Use posted at newyorkfed.org. The New York Fed is not responsible for publication of this data by Treasury Yield Tracker, does not sanction or endorse any particular republication, and has no liability for your use. Treasury Yield Tracker is not affiliated with the New York Fed. The New York Fed does not sanction, endorse, or recommend any products or services offered by Treasury Yield Tracker.</p>
 <!--SITEKIT:AD-bottom:START--><!-- AdSense slot "bottom": hidden until adsense_client in site.config.json is a real ca-pub ID AND adsense_slots.bottom has a display-unit slot ID. --><div class="sk-ad" data-ad-slot-name="bottom" hidden aria-hidden="true"></div><!--SITEKIT:AD-bottom:END-->
 <footer>Educational information only, not financial advice. Rates change daily; verify before buying.</footer>
 </div>
 <script>
-/*DATA:TD:START*/var TD = {"asof":"2026-12-07","updated":"2026-12-08","curve":[{"label":"1M","y":4.28,"d1":0,"dm":26,"dy":46},{"label":"2M","y":4.36,"d1":2,"dm":21,"dy":59},{"label":"3M","y":4.37,"d1":3,"dm":18,"dy":66},{"label":"4M","y":4.46,"d1":2,"dm":27,"dy":73},{"label":"6M","y":4.54,"d1":3,"dm":31,"dy":86},{"label":"1Y","y":4.68,"d1":1,"dm":35,"dy":107},{"label":"2Y","y":4.79,"d1":0,"dm":28,"dy":123},{"label":"3Y","y":4.78,"d1":-3,"dm":19,"dy":119},{"label":"5Y","y":4.84,"d1":-1,"dm":20,"dy":112},{"label":"7Y","y":4.91,"d1":0,"dm":17,"dy":101},{"label":"10Y","y":5.01,"d1":0,"dm":15,"dy":87},{"label":"20Y","y":5.41,"d1":-1,"dm":12,"dy":66},{"label":"30Y","y":5.37,"d1":0,"dm":11,"dy":58}],"recent":[["2026-12-07",4.37,4.79,4.84,5.01,5.37],["2026-12-04",4.34,4.79,4.85,5.01,5.37],["2026-12-03",4.34,4.86,4.92,5.08,5.42],["2026-12-02",4.33,4.86,4.91,5.07,5.42],["2026-12-01",4.32,4.84,4.89,5.06,5.41]],"rates":{"ff_lo":3.75,"ff_hi":4.0,"effr":3.89,"effr_date":"2026-12-04","sofr":3.91,"sofr_date":"2026-12-04","tips10":2.9,"tips_date":"2026-12-04","be10":2.12},"fdic":{"m6":1.4,"month":"2026-11-01","m12":1.81,"m60":1.44}};/*DATA:TD:END*/
-// Manually maintained (changes twice a year, May 1 and Nov 1): Series I savings bond rates from TreasuryDirect.
-var IBOND={period:"Nov 1, 2026 – Apr 30, 2027",start:"2026-11-01",end:"2027-04-30",composite:5.51,fixed:1.40,semi:2.04,prior:4.26,
- fixedNote:"The fixed rate of 1.40% is the highest since November 2006 and stays with the bond for its 30-year life.",
- cpiNote:"The 2.04% semiannual inflation rate tracks CPI-U from Mar 2026 (330.213) to Sep 2026 (336.940).",
- older:"Older bonds keep their own fixed rate: a 0.90% fixed bond now earns 5.00%; a 0% fixed bond earns 4.08%.",ee:"EE bonds issued in the same window pay a fixed 2.90%."};
-// Manually maintained: top nationally available CD APYs (bank sites change often; confirm before opening).
-var CDS={checked:"Dec 1–2, 2026",rows:[["6 months","4.60%","BTG Pactual Bank","m6","6M"],["1 year","4.65%","Sallie Mae Bank","m12","1Y"],["15–18 months","4.85%","Sallie Mae Bank",null,"2Y"],["3 years","4.90%","Quorum FCU",null,"3Y"],["5 years","5.00%","Sallie Mae Bank","m60","5Y"]]};
+/*DATA:TD:START*/var TD = {"asof":"2026-12-07","updated":"2026-12-08","curve":[{"label":"1M","y":4.28,"d1":0,"dm":26,"dy":46},{"label":"2M","y":4.36,"d1":2,"dm":21,"dy":59},{"label":"3M","y":4.37,"d1":3,"dm":18,"dy":66},{"label":"4M","y":4.46,"d1":2,"dm":27,"dy":73},{"label":"6M","y":4.54,"d1":3,"dm":31,"dy":86},{"label":"1Y","y":4.68,"d1":1,"dm":35,"dy":107},{"label":"2Y","y":4.79,"d1":0,"dm":28,"dy":123},{"label":"3Y","y":4.78,"d1":-3,"dm":19,"dy":119},{"label":"5Y","y":4.84,"d1":-1,"dm":20,"dy":112},{"label":"7Y","y":4.91,"d1":0,"dm":17,"dy":101},{"label":"10Y","y":5.01,"d1":0,"dm":15,"dy":87},{"label":"20Y","y":5.41,"d1":-1,"dm":12,"dy":66},{"label":"30Y","y":5.37,"d1":0,"dm":11,"dy":58}],"recent":[["2026-12-07",4.37,4.79,4.84,5.01,5.37],["2026-12-04",4.34,4.79,4.85,5.01,5.37],["2026-12-03",4.34,4.86,4.92,5.08,5.42],["2026-12-02",4.33,4.86,4.91,5.07,5.42],["2026-12-01",4.32,4.84,4.89,5.06,5.41]],"rates":{"ff_lo":3.75,"ff_hi":4.0,"effr":3.89,"effr_date":"2026-12-04","sofr":3.91,"sofr_date":"2026-12-04","tips10":2.89,"tips_date":"2026-12-07","be10":2.12},"fdic":{"month":"2026-11-01","m6":1.4,"m12":1.81,"m60":1.44},"ibond":{"period":"Nov 1, 2026 – Apr 30, 2027","start":"2026-11-01","end":"2027-04-30","composite":5.51,"fixed":1.4,"semi":2.04,"prior":4.26,"fixedNote":"The fixed rate of 1.40% is the highest since November 2006 and stays with the bond for its 30-year life.","cpiNote":"The 2.04% semiannual inflation rate is set from the change in CPI-U over the prior six months.","older":"Older bonds keep their own fixed rate: a 0.90% fixed bond now earns 5.00%; a 0% fixed bond earns 4.08%."}};/*DATA:TD:END*/
+var IBOND=TD.ibond;
 var YRS={"1M":1/12,"2M":2/12,"3M":0.25,"4M":4/12,"6M":0.5,"1Y":1,"2Y":2,"3Y":3,"5Y":5,"7Y":7,"10Y":10,"20Y":20,"30Y":30};
 var CURVE=TD.curve.map(function(r){return {label:r.label,yrs:YRS[r.label],y:r.y,d1:r.d1,dm:r.dm,dy:r.dy}});
 function C(l){for(var i=0;i<CURVE.length;i++)if(CURVE[i].label===l)return CURVE[i];return null}
@@ -170,7 +164,7 @@ function p2(v){return v==null?"—":v.toFixed(2)+"%"}
  var kp=[["10-year Treasury",p2(t10.y),t10.d1==null?"":(t10.d1===0?"unchanged on the day":(t10.d1>0?"+":"−")+Math.abs(t10.d1)+" bp on the day")],
   ["2-year Treasury",p2(t2.y),"10Y–2Y spread "+(spread>=0?"+":"−")+Math.abs(spread)+" bp"],
   ["New I-bond composite",IBOND.composite.toFixed(2)+"%",IBOND.fixed.toFixed(2)+"% fixed + "+(IBOND.semi*2).toFixed(2)+"% inflation"],
-  ["Top 5-year CD",CDS.rows[4][1],"APY, "+CDS.rows[4][2]+" ("+CDS.checked+")"]];
+  ["FDIC average 5-year CD",(TD.fdic&&TD.fdic.m60!=null)?TD.fdic.m60.toFixed(2)+"%":"—",(TD.fdic&&TD.fdic.month)?"FDIC national rate, "+fdt(TD.fdic.month,{day:undefined}):"FDIC national rate"]];
  document.getElementById("kpis").innerHTML=kp.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><b>'+k[1]+'</b><em>'+k[2]+'</em></div>'}).join("");
  var slope=t10.y-t3m.y, sb=Math.round(Math.abs(slope)*100);
  document.getElementById("curveSub").textContent="Daily Treasury par yields, "+D+". "+(slope>0.05?"The curve slopes upward — longer maturities pay more than bills — with "+sb+" bp separating the 3-month bill ("+p2(t3m.y)+") from the 10-year ("+p2(t10.y)+").":slope<-0.05?"The curve is inverted between bills and the 10-year: the 3-month bill ("+p2(t3m.y)+") pays "+sb+" bp more than the 10-year ("+p2(t10.y)+").":"The curve is nearly flat between the 3-month bill ("+p2(t3m.y)+") and the 10-year ("+p2(t10.y)+").")+" Toggle a comparison line to see how yields have moved.";
@@ -190,10 +184,10 @@ function p2(v){return v==null?"—":v.toFixed(2)+"%"}
  if(R.sofr!=null)bits.push("SOFR "+p2(R.sofr)+" ("+fdt(R.sofr_date,{year:undefined})+")");
  if(R.tips10!=null)bits.push("10-year real (TIPS) yield "+p2(R.tips10)+" ("+fdt(R.tips_date,{year:undefined})+")");
  if(R.be10!=null)bits.push("10-year breakeven inflation "+p2(R.be10));
- document.getElementById("ratesNote").textContent=bits.length?"Latest related rates: "+bits.join(", ")+". Source: FRED.":"";
+ document.getElementById("ratesNote").textContent=bits.length?"Latest related rates: "+bits.join(", ")+". Sources: Federal Reserve Bank of New York (fed funds, EFFR, SOFR); U.S. Treasury (real yield; breakeven = nominal minus real 10-year).":"";
  var F=TD.fdic||{};
- document.getElementById("cdSub").textContent="Top nationally available CD APYs checked "+CDS.checked+", against FDIC national averages"+(F.month?" for "+fdt(F.month,{day:undefined}):"")+". Shopping around matters"+(F.m12?": the best 1-year CD pays about "+(parseFloat(CDS.rows[1][1])/F.m12).toFixed(1)+"× the national average.":".");
- document.getElementById("cdBody").innerHTML=CDS.rows.map(function(r){var t=C(r[4]);return "<tr><td>"+r[0]+"</td><td class='num'>"+r[1]+"</td><td>"+r[2]+"</td><td class='hideM'>"+(r[3]&&F[r[3]]!=null?F[r[3]].toFixed(2)+"%":"—")+"</td><td class='num'>"+(t?p2(t.y)+(r[0]==="15–18 months"?" (2Y)":""):"—")+"</td></tr>"}).join("");
+ document.getElementById("cdSub").textContent="FDIC national average CD rates"+(F.month?" for "+fdt(F.month,{day:undefined}):"")+" compared with Treasury par yields of the same term. Banks often pay more than the national average, so compare offers before opening an account.";
+ document.getElementById("cdBody").innerHTML=[["6 months","m6","6M"],["1 year","m12","1Y"],["5 years","m60","5Y"]].map(function(r){var t=C(r[2]);return "<tr><td>"+r[0]+"</td><td class='num'>"+(F[r[1]]!=null?F[r[1]].toFixed(2)+"%":"—")+"</td><td class='num'>"+(t?p2(t.y):"—")+"</td></tr>"}).join("");
  // I-bond
  var I=IBOND;document.getElementById("ibPill").textContent=I.period;document.getElementById("ibBig").textContent=I.composite.toFixed(2)+"%";
  document.getElementById("ibRate2").textContent=I.composite.toFixed(2)+"%";
@@ -201,13 +195,13 @@ function p2(v){return v==null?"—":v.toFixed(2)+"%"}
  var cross=Math.round((I.composite-I.fixed-2*I.semi)*100)/100;
  document.getElementById("ibBar").innerHTML='<div style="background:#b97a0f;flex:'+I.fixed+'">Fixed '+I.fixed.toFixed(2)+'%</div><div style="background:#0b7a6e;flex:'+(2*I.semi)+'">Inflation '+(2*I.semi).toFixed(2)+'%</div><div style="background:#35526f;flex:.28">+</div>';
  document.getElementById("ibFormula").textContent="Formula: fixed + (2 × semiannual inflation) + (fixed × semiannual inflation) = "+I.fixed.toFixed(2)+"% + "+(2*I.semi).toFixed(2)+"% + "+cross.toFixed(2)+"% = "+I.composite.toFixed(2)+"%. "+I.cpiNote;
- document.getElementById("ibOlder").textContent=I.older;document.getElementById("ibEE").textContent=I.ee;
+ document.getElementById("ibOlder").textContent=I.older;
  var today=new Date().toISOString().slice(0,10);
  if(today>I.end){var s=document.getElementById("ibStale");s.hidden=false;s.textContent="Treasury announces new savings-bond rates every May 1 and November 1. The rate above applied through "+fdt(I.end)+"; check TreasuryDirect for the current rate.";}
  document.getElementById("faq1").textContent="Treasury resets savings-bond rates every May 1 and November 1. Bonds bought during "+I.period+" get the "+I.composite.toFixed(2)+"% composite for their first six months and keep the "+I.fixed.toFixed(2)+"% fixed rate for life; the inflation component resets on each bond's own six-month anniversary.";
  document.getElementById("faq2").textContent="Demand for the 30-year from pension funds and insurers, plus lower liquidity in the 20-year, has often kept the 20-year yield above the 30-year. On "+D+" the 20-year was "+p2(t20.y)+" and the 30-year "+p2(t30.y)+".";
- document.getElementById("faq3").textContent="On headline rate alone at this snapshot: I-bond "+I.composite.toFixed(2)+"% (but locked 12 months, $10k cap), 1-year Treasury "+p2(t1y.y)+", top 1-year CD "+CDS.rows[1][1]+". After state tax, Treasuries and I-bonds gain an edge in high-tax states; CDs win on FDIC insurance simplicity and no purchase cap.";
- document.getElementById("faq4").textContent="Yields are the "+D+" close (Treasury publishes after each business day's close and this page refreshes automatically every weekday evening). The I-bond rate covers purchases during "+I.period+", and CD APYs were checked "+CDS.checked+". Confirm live figures at the sources below before acting.";
+ document.getElementById("faq3").textContent="On headline rate alone at this snapshot: I-bond "+I.composite.toFixed(2)+"% (but locked 12 months, $10k cap), 1-year Treasury "+p2(t1y.y)+((TD.fdic&&TD.fdic.m12!=null)?", FDIC average 1-year CD "+TD.fdic.m12.toFixed(2)+"%":"")+". After state tax, Treasuries and I-bonds gain an edge in high-tax states; CDs win on FDIC insurance simplicity and no purchase cap.";
+ document.getElementById("faq4").textContent="Yields are the "+D+" close (Treasury publishes after each business day's close and this page refreshes automatically every weekday evening). The I-bond rate covers purchases during "+I.period+" (Treasury Fiscal Data)"+((TD.fdic&&TD.fdic.month)?", and the FDIC national CD averages are for "+fdt(TD.fdic.month,{day:undefined}):"")+". Confirm live figures at the sources below before acting.";
 })();
 function bp(v){if(v===null)return "—";var s=v>0?"+"+v:(v<0?"−"+Math.abs(v):"0");return '<span class="'+(v<0?"down":"up")+'">'+s+' bp</span>';}
 document.getElementById("tbody").innerHTML=CURVE.map(function(r){
@@ -244,15 +238,15 @@ function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,m
 function calc1(){var a=parseFloat(document.getElementById("amt1").value)||0;
  document.getElementById("ibOut").textContent=money(a*IBOND.composite/100/2)+" on "+money(a);}
 function calc2(){var a=parseFloat(document.getElementById("amt2").value)||0;
- var y1=C("1Y").y,F=TD.fdic||{},cd=parseFloat(CDS.rows[1][1]);
- var rows=[["New I-bond ("+IBOND.composite.toFixed(2)+"% composite, annualized)",IBOND.composite/100],["1-year Treasury ("+y1.toFixed(2)+"%)",y1/100],["Top 1-year CD — "+CDS.rows[1][2]+" ("+cd.toFixed(2)+"% APY)",cd/100]];
+ var y1=C("1Y").y,F=TD.fdic||{};
+ var rows=[["New I-bond ("+IBOND.composite.toFixed(2)+"% composite, annualized)",IBOND.composite/100],["1-year Treasury ("+y1.toFixed(2)+"%)",y1/100]];
  if(F.m12!=null)rows.push(["FDIC average 1-year CD ("+F.m12.toFixed(2)+"%)",F.m12/100]);
  document.getElementById("earn").innerHTML=rows.map(function(r){
   return "<tr><td style='text-align:left'>"+r[0]+"</td><td class='num'>"+money(a*r[1])+"</td></tr>";}).join("");}
 document.getElementById("amt1").addEventListener("input",calc1);
 document.getElementById("amt2").addEventListener("input",calc2);
 calc1();calc2();
-</script><!--SITEKIT:FOOT:START--><footer class="sk-foot" aria-label="Site links"><nav><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav><p>&copy; 2026 DRV Staffing LLC. Data: U.S. Treasury, FRED, TreasuryDirect. Not financial advice.</p></footer><script>(function(){var F='__skv';function sync(t){try{t[F]=t.value}catch(e){}}
+</script><!--SITEKIT:FOOT:START--><footer class="sk-foot" aria-label="Site links"><nav><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav><p>&copy; 2026 DRV Staffing LLC. Data: U.S. Treasury, Federal Reserve Bank of New York, FDIC. Not financial advice.</p></footer><script>(function(){var F='__skv';function sync(t){try{t[F]=t.value}catch(e){}}
 document.addEventListener('input',function(e){sync(e.target)},true);
 document.addEventListener('change',function(e){var t=e.target;if(!t||t.tagName==='SELECT'||!('value' in t))return;if(t[F]!==t.value){sync(t);t.dispatchEvent(new Event('input',{bubbles:true}))}},true);
 function replay(){var els=document.querySelectorAll('input,select,textarea');for(var i=0;i<els.length;i++){var t=els[i],d=false;
