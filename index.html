@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Treasury Yield and I-Bond Rate Tracker</title>
+<style>
+:root{--bg:#eef1f4;--panel:#fff;--ink:#101c2a;--mut:#5b6b7c;--line:#d5dde5;--navy:#0d2138;--teal:#0b7a6e;--amber:#b97a0f;--red:#b23a2e;--soft:#e6eef5;--soft2:#fdf3df}
+@media(prefers-color-scheme:dark){:root{--bg:#0a121d;--panel:#121e2d;--ink:#edf3f8;--mut:#9fb0c1;--line:#26384d;--navy:#081524;--teal:#35c2ae;--amber:#e8a83e;--red:#ff8a7a;--soft:#182a3f;--soft2:#2c2414}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{min-height:40px;font:inherit}button{cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:0 18px 56px}
+.hero{background:var(--navy);color:#f2f7fb;margin:0 -18px;padding:34px 22px 26px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fd8ce;font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,6vw,54px);line-height:1.05;margin:10px 0 12px;max-width:820px}
+.lede{color:#c7d6e4;max-width:760px;margin:0;font-size:17px}
+.asof{display:inline-block;margin-top:16px;border:1px solid #35526f;border-radius:999px;padding:6px 12px;font-size:13px;color:#dbe8f2}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-2px 0 18px;padding-top:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi b{font:700 30px ui-monospace,SFMono-Regular,Menlo,monospace;display:block}.kpi span{color:var(--mut);font-size:13px}.kpi em{font-style:normal;color:var(--teal);font-weight:700;font-size:13px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0}
+h2{font-family:Georgia,serif;font-size:28px;margin:0 0 6px}h3{margin:0 0 6px}.sub{color:var(--mut);margin:0 0 16px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.seg button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:650}.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+svg{width:100%;height:auto;display:block}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mut)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em}td.num{font-family:ui-monospace,Menlo,monospace;font-weight:700}.up{color:var(--teal)}.down{color:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid2 section{margin:0}
+.big{font:700 52px ui-monospace,Menlo,monospace;line-height:1}.amber{color:var(--amber)}.teal{color:var(--teal)}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:14px 0 8px;font-size:12px;font-weight:700;color:#fff}.bar div{display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap;overflow:hidden}
+.calc{background:var(--soft);border-radius:12px;padding:16px;margin-top:16px}.calc label{font-weight:700;font-size:14px;display:block}.calc input{width:100%;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.out{font-family:ui-monospace,Menlo,monospace;font-weight:700}
+ul{padding-left:20px}li{margin:6px 0}.note{font-size:13px;color:var(--mut)}
+.compare td:first-child{font-weight:650}.pill{display:inline-block;background:var(--soft2);color:var(--amber);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{background:var(--soft);border-radius:12px;padding:16px}.step b.num2{font:700 22px Georgia,serif;color:var(--teal)}
+details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:40px}
+a{color:var(--teal);font-weight:650}.sources{font-size:13px;color:var(--mut)}footer{color:var(--mut);font-size:13px;padding:8px 2px}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.grid2,.steps{grid-template-columns:1fr}section{padding:18px 14px}th,td{padding:9px 4px;font-size:13px}.hideM{display:none}}
+</style><!--SITEKIT:HEAD:START-->
+<meta name="description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.">
+<link rel="canonical" href="https://treasury-yield-tracker.pages.dev/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Treasury Yield Tracker">
+<meta property="og:title" content="Treasury Yield and I-Bond Rate Tracker">
+<meta property="og:description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.">
+<meta property="og:url" content="https://treasury-yield-tracker.pages.dev/">
+<meta property="og:image" content="https://treasury-yield-tracker.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Treasury Yield and I-Bond Rate Tracker">
+<meta name="twitter:description" content="Today&#x27;s U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.">
+<meta name="theme-color" content="#0b7a6e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Treasury Yield Tracker", "url": "https://treasury-yield-tracker.pages.dev/", "description": "Today's U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.", "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "DRV Staffing LLC", "email": "daniel@drvstaffing.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Treasury Yield Tracker", "url": "https://treasury-yield-tracker.pages.dev/", "description": "Today's U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": "2026-12-08", "isBasedOn": ["https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve", "https://fred.stlouisfed.org/", "https://www.treasurydirect.gov/savings-bonds/i-bonds/i-bonds-interest-rates/", "https://fininfoblog.com/best-cd-rates/"]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FCSZXNRKFS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FCSZXNRKFS');</script>
+<!-- AdSense is OFF: paste your publisher ID (ca-pub-...) into "adsense_client" in site.config.json and the build adds the AdSense script here. -->
+<style>
+.sk-foot{max-width:1120px;margin:28px auto 0;padding:18px 16px 40px;border-top:1px solid rgba(127,127,127,.35);font:14px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:inherit;opacity:.92}
+.sk-foot nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:6px}.sk-foot a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 0;display:inline-block}
+.sk-foot p{margin:4px 0;font-size:13px;opacity:.85}
+.sk-ad{max-width:1120px;margin:18px auto;padding:0 16px;min-height:0}.sk-ad[hidden]{display:none!important}.sk-ad-label{font:11px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
+.sk-note{max-width:1120px;margin:14px auto;padding:12px 16px;border-radius:12px;border:1px solid rgba(127,127,127,.35);font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+</style>
+<!--SITEKIT:HEAD:END-->
+</head><body><div class="wrap">
+<header class="hero">
+<div class="kicker">Treasury yields · I-bonds · CDs</div>
+<h1 id="heroH1">The 10-year pays 5.01%. New I-bonds pay 5.51%.</h1>
+<p class="lede">A dated snapshot of the U.S. Treasury par yield curve, the current Series I savings bond rate, and how both stack up against the best nationally available CDs — with calculators to run your own amount.</p>
+<span class="asof" id="asof">Snapshot: Dec 8, 2026 · Yields at Dec 7, 2026 close · I-bond rate for Nov 1, 2026–Apr 30, 2027</span>
+</header>
+
+<div class="kpis" id="kpis"></div>
+<!--SITEKIT:AD-top:START--><!-- AdSense slot "top": hidden until adsense_client in site.config.json is a real ca-pub ID AND adsense_slots.top has a display-unit slot ID. --><div class="sk-ad" data-ad-slot-name="top" hidden aria-hidden="true"></div><!--SITEKIT:AD-top:END-->
+
+<section aria-labelledby="curve">
+<h2 id="curve">The yield curve</h2>
+<p class="sub" id="curveSub"></p>
+<div class="seg" role="group" aria-label="Comparison period">
+<button data-cmp="none" aria-pressed="true" id="cmpNone">Latest only</button>
+<button data-cmp="month" aria-pressed="false">vs 1 month ago</button>
+<button data-cmp="year" aria-pressed="false">vs 1 year ago</button>
+</div>
+<div id="chart" role="img" aria-label="Line chart of Treasury par yields by maturity"></div>
+<div class="legend"><span><span class="dot" style="background:#0b7a6e"></span><span id="legDate"></span></span><span id="cmpLegend" hidden><span class="dot" style="background:#b97a0f"></span><span id="cmpName"></span></span><span>X-axis: maturity (log scale) · Y-axis: par yield %</span></div>
+
+<table aria-label="Treasury yields by maturity"><thead><tr><th>Maturity</th><th>Yield</th><th>1 day</th><th>1 month</th><th class="hideM">1 year</th></tr></thead><tbody id="tbody"></tbody></table>
+<p class="note">Changes in basis points (100 bp = 1 percentage point) versus the previous business day, about one month earlier and about one year earlier. “—” where Treasury did not publish that maturity on the comparison date. Source: U.S. Treasury Daily Treasury Par Yield Curve Rates.</p>
+</section>
+
+<div class="grid2">
+<section aria-labelledby="ibond">
+<span class="pill" id="ibPill"></span>
+<h2 id="ibond" style="margin-top:10px">I-bond rate</h2>
+<div class="big amber" id="ibBig"></div>
+<p class="sub" id="ibSub"></p>
+<div class="bar" aria-hidden="true" id="ibBar"></div>
+<p class="note" id="ibFormula"></p>
+<p class="note" id="ibStale" hidden style="color:var(--red);font-weight:700"></p>
+<ul>
+<li><b>$10,000 limit</b> in electronic I-bonds per person per calendar year, via TreasuryDirect.</li>
+<li><b>Locked for 12 months</b> — you cannot redeem in the first year.</li>
+<li>Redeem before 5 years and you <b>forfeit the last 3 months of interest</b>.</li>
+<li id="ibOlder"></li>
+<li id="ibEE"></li>
+</ul>
+<div class="calc"><label for="amt1">What would you earn in the first 6 months?</label>
+<input id="amt1" type="number" inputmode="decimal" min="25" max="10000" step="50" value="10000">
+<p style="margin:4px 0">At <span id="ibRate2"></span> for six months: <span class="out" id="ibOut"></span><br><span class="note">Before any early-redemption penalty; the rate resets after six months. Amounts above $10,000 exceed the annual electronic purchase limit.</span></p></div>
+</section>
+
+<section aria-labelledby="read">
+<h2 id="read">How to read this snapshot</h2>
+<p class="sub" id="readSub"></p>
+<ul id="readList"></ul>
+<h3 style="margin-top:18px">Recent closes (main maturities)</h3>
+<table aria-label="Recent Treasury closes"><thead><tr><th>Date</th><th>3M</th><th>2Y</th><th>5Y</th><th>10Y</th><th>30Y</th></tr></thead><tbody id="recentBody"></tbody></table>
+<p class="note" id="ratesNote"></p>
+</section>
+</div>
+
+<section aria-labelledby="cd">
+<h2 id="cd">Treasuries vs I-bonds vs CDs</h2>
+<p class="sub" id="cdSub"></p>
+<table class="compare" aria-label="CD rate comparison"><thead><tr><th>Term</th><th>Top CD APY</th><th>Provider</th><th class="hideM">FDIC avg</th><th>Treasury</th></tr></thead><tbody id="cdBody"></tbody></table>
+<p class="note">CD minimums vary (Sallie Mae $2,500). Treasury yields are par yields at the latest close, not APYs; Treasury interest is exempt from state and local income tax, CD interest is not. Confirm any CD rate on the bank's own site before opening — rates change often.</p>
+<div class="calc"><label for="amt2">Compare one year of earnings on</label>
+<input id="amt2" type="number" inputmode="decimal" min="0" step="500" value="10000">
+<table aria-label="Earnings comparison"><tbody id="earn"></tbody></table>
+<p class="note">Simple rate × amount for one year. The I-bond line annualizes the first-six-months composite for comparison only — its rate resets after six months and it cannot be redeemed in year one.</p></div>
+</section>
+
+<!--SITEKIT:AD-mid:START--><!-- AdSense slot "mid": hidden until adsense_client in site.config.json is a real ca-pub ID AND adsense_slots.mid has a display-unit slot ID. --><div class="sk-ad" data-ad-slot-name="mid" hidden aria-hidden="true"></div><!--SITEKIT:AD-mid:END-->
+
+<section aria-labelledby="faq"><h2 id="faq">Questions</h2>
+<details><summary>When does the I-bond rate change next?</summary><p id="faq1">Treasury resets savings-bond rates every May 1 and November 1. Bonds bought through Apr 30, 2027 get the 5.51% composite for their first six months and keep the 1.40% fixed rate for life; the inflation component resets on each bond's own six-month anniversary.</p></details>
+<details><summary>Why is the 20-year yield sometimes higher than the 30-year?</summary><p id="faq2">Demand for the 30-year from pension funds and insurers, plus lower liquidity in the 20-year, has kept the 20-year yield above the 30-year for years. On Dec 7 it was 5.41% vs 5.37%.</p></details>
+<details><summary>Treasury, CD, or I-bond for one-year money?</summary><p id="faq3">On headline rate alone at this snapshot: I-bond 5.51% (but locked 12 months, $10k cap), 1-year Treasury 4.68%, top 1-year CD 4.65%. After state tax, Treasuries and I-bonds gain an edge in high-tax states; CDs win on FDIC insurance simplicity and no purchase cap.</p></details>
+<details><summary>How current are these numbers?</summary><p id="faq4">Yields are the Dec 7, 2026 close (Treasury publishes after each business day's close), the I-bond rate covers purchases through Apr 30, 2027, and CD APYs were checked Dec 1–2, 2026. Treat this page as a dated snapshot and confirm live figures at the sources below before acting.</p></details>
+</section>
+
+<p class="sources"><b>Sources:</b>
+<a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">U.S. Treasury daily par yield curve rates</a> ·
+<a href="https://fred.stlouisfed.org/">FRED, Federal Reserve Bank of St. Louis</a> (fed funds target, EFFR, SOFR, 10-year TIPS yield and breakeven, FDIC national CD rates) ·
+<a href="https://www.treasurydirect.gov/savings-bonds/i-bonds/i-bonds-interest-rates/">TreasuryDirect I-bond rates</a> ·
+<a href="https://fininfoblog.com/best-cd-rates/">Top CD APYs</a> ·
+<a href="https://bythemath.com/studies/fdic-average-vs-best-rates/">FDIC average vs best CD rates</a></p>
+<!--SITEKIT:AD-bottom:START--><!-- AdSense slot "bottom": hidden until adsense_client in site.config.json is a real ca-pub ID AND adsense_slots.bottom has a display-unit slot ID. --><div class="sk-ad" data-ad-slot-name="bottom" hidden aria-hidden="true"></div><!--SITEKIT:AD-bottom:END-->
+<footer>Educational information only, not financial advice. Rates change daily; verify before buying.</footer>
+</div>
+<script>
+/*DATA:TD:START*/var TD = {"asof":"2026-12-07","updated":"2026-12-08","curve":[{"label":"1M","y":4.28,"d1":0,"dm":26,"dy":46},{"label":"2M","y":4.36,"d1":2,"dm":21,"dy":59},{"label":"3M","y":4.37,"d1":3,"dm":18,"dy":66},{"label":"4M","y":4.46,"d1":2,"dm":27,"dy":73},{"label":"6M","y":4.54,"d1":3,"dm":31,"dy":86},{"label":"1Y","y":4.68,"d1":1,"dm":35,"dy":107},{"label":"2Y","y":4.79,"d1":0,"dm":28,"dy":123},{"label":"3Y","y":4.78,"d1":-3,"dm":19,"dy":119},{"label":"5Y","y":4.84,"d1":-1,"dm":20,"dy":112},{"label":"7Y","y":4.91,"d1":0,"dm":17,"dy":101},{"label":"10Y","y":5.01,"d1":0,"dm":15,"dy":87},{"label":"20Y","y":5.41,"d1":-1,"dm":12,"dy":66},{"label":"30Y","y":5.37,"d1":0,"dm":11,"dy":58}],"recent":[["2026-12-07",4.37,4.79,4.84,5.01,5.37],["2026-12-04",4.34,4.79,4.85,5.01,5.37],["2026-12-03",4.34,4.86,4.92,5.08,5.42],["2026-12-02",4.33,4.86,4.91,5.07,5.42],["2026-12-01",4.32,4.84,4.89,5.06,5.41]],"rates":{"ff_lo":3.75,"ff_hi":4.0,"effr":3.89,"effr_date":"2026-12-04","sofr":3.91,"sofr_date":"2026-12-04","tips10":2.9,"tips_date":"2026-12-04","be10":2.12},"fdic":{"m6":1.4,"month":"2026-11-01","m12":1.81,"m60":1.44}};/*DATA:TD:END*/
+// Manually maintained (changes twice a year, May 1 and Nov 1): Series I savings bond rates from TreasuryDirect.
+var IBOND={period:"Nov 1, 2026 – Apr 30, 2027",start:"2026-11-01",end:"2027-04-30",composite:5.51,fixed:1.40,semi:2.04,prior:4.26,
+ fixedNote:"The fixed rate of 1.40% is the highest since November 2006 and stays with the bond for its 30-year life.",
+ cpiNote:"The 2.04% semiannual inflation rate tracks CPI-U from Mar 2026 (330.213) to Sep 2026 (336.940).",
+ older:"Older bonds keep their own fixed rate: a 0.90% fixed bond now earns 5.00%; a 0% fixed bond earns 4.08%.",ee:"EE bonds issued in the same window pay a fixed 2.90%."};
+// Manually maintained: top nationally available CD APYs (bank sites change often; confirm before opening).
+var CDS={checked:"Dec 1–2, 2026",rows:[["6 months","4.60%","BTG Pactual Bank","m6","6M"],["1 year","4.65%","Sallie Mae Bank","m12","1Y"],["15–18 months","4.85%","Sallie Mae Bank",null,"2Y"],["3 years","4.90%","Quorum FCU",null,"3Y"],["5 years","5.00%","Sallie Mae Bank","m60","5Y"]]};
+var YRS={"1M":1/12,"2M":2/12,"3M":0.25,"4M":4/12,"6M":0.5,"1Y":1,"2Y":2,"3Y":3,"5Y":5,"7Y":7,"10Y":10,"20Y":20,"30Y":30};
+var CURVE=TD.curve.map(function(r){return {label:r.label,yrs:YRS[r.label],y:r.y,d1:r.d1,dm:r.dm,dy:r.dy}});
+function C(l){for(var i=0;i<CURVE.length;i++)if(CURVE[i].label===l)return CURVE[i];return null}
+function fdt(s,o){var d=new Date(s+"T12:00:00Z");return d.toLocaleDateString("en-US",Object.assign({month:"short",day:"numeric",year:"numeric",timeZone:"UTC"},o||{}))}
+function p2(v){return v==null?"—":v.toFixed(2)+"%"}
+(function(){
+ var t10=C("10Y"),t2=C("2Y"),t3m=C("3M"),t1m=C("1M"),t1y=C("1Y"),t20=C("20Y"),t30=C("30Y"),t5=C("5Y");
+ var D=fdt(TD.asof), Ds=fdt(TD.asof,{year:undefined});
+ document.getElementById("heroH1").textContent="The 10-year pays "+p2(t10.y)+". New I-bonds pay "+IBOND.composite.toFixed(2)+"%.";
+ document.getElementById("asof").textContent="Updated "+fdt(TD.updated)+" · Yields at "+D+" close · I-bond rate for "+IBOND.period;
+ var spread=Math.round((t10.y-t2.y)*100);
+ var kp=[["10-year Treasury",p2(t10.y),t10.d1==null?"":(t10.d1===0?"unchanged on the day":(t10.d1>0?"+":"−")+Math.abs(t10.d1)+" bp on the day")],
+  ["2-year Treasury",p2(t2.y),"10Y–2Y spread "+(spread>=0?"+":"−")+Math.abs(spread)+" bp"],
+  ["New I-bond composite",IBOND.composite.toFixed(2)+"%",IBOND.fixed.toFixed(2)+"% fixed + "+(IBOND.semi*2).toFixed(2)+"% inflation"],
+  ["Top 5-year CD",CDS.rows[4][1],"APY, "+CDS.rows[4][2]+" ("+CDS.checked+")"]];
+ document.getElementById("kpis").innerHTML=kp.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><b>'+k[1]+'</b><em>'+k[2]+'</em></div>'}).join("");
+ var slope=t10.y-t3m.y, sb=Math.round(Math.abs(slope)*100);
+ document.getElementById("curveSub").textContent="Daily Treasury par yields, "+D+". "+(slope>0.05?"The curve slopes upward — longer maturities pay more than bills — with "+sb+" bp separating the 3-month bill ("+p2(t3m.y)+") from the 10-year ("+p2(t10.y)+").":slope<-0.05?"The curve is inverted between bills and the 10-year: the 3-month bill ("+p2(t3m.y)+") pays "+sb+" bp more than the 10-year ("+p2(t10.y)+").":"The curve is nearly flat between the 3-month bill ("+p2(t3m.y)+") and the 10-year ("+p2(t10.y)+").")+" Toggle a comparison line to see how yields have moved.";
+ document.getElementById("legDate").textContent=D;
+ document.getElementById("cmpNone").textContent=Ds+" only";
+ document.getElementById("readSub").textContent="Three things the "+Ds+" numbers say:";
+ var dur=Math.round((t30.y-t2.y)*100), b1=[];
+ b1.push("<li><b>"+(t1m.y>=4?"Cash still pays.":"Short-term yields.")+"</b> A 1-month bill yields "+p2(t1m.y)+" and the 1-year "+p2(t1y.y)+".</li>");
+ b1.push("<li><b>"+(dur>0?"Duration pays a little more.":"Duration does not pay right now.")+"</b> Going from 2 years ("+p2(t2.y)+") to 30 years ("+p2(t30.y)+") "+(dur>=0?"adds ":"subtracts ")+Math.abs(dur)+" bp"+(t20.y>t30.y?", and the 20-year ("+p2(t20.y)+") yields more than the 30-year — a longstanding kink in the curve.":".")+"</li>");
+ if(t2.dy!=null&&t10.dy!=null){var up=t2.dy>0&&t10.dy>0,dn=t2.dy<0&&t10.dy<0;
+  b1.push("<li><b>"+(up?"Yields are above a year ago.":dn?"Yields are below a year ago.":"Mixed versus a year ago.")+"</b> The 2-year is "+(t2.dy>=0?"up ":"down ")+Math.abs(t2.dy)+" bp year over year and the 10-year "+(t10.dy>=0?"up ":"down ")+Math.abs(t10.dy)+" bp.</li>");}
+ document.getElementById("readList").innerHTML=b1.join("");
+ document.getElementById("recentBody").innerHTML=TD.recent.map(function(r){return "<tr><td>"+fdt(r[0])+"</td>"+r.slice(1).map(function(v){return "<td class='num'>"+(v==null?"—":v.toFixed(2))+"</td>"}).join("")+"</tr>"}).join("");
+ var R=TD.rates,bits=[];
+ if(R.ff_lo!=null)bits.push("fed funds target "+R.ff_lo.toFixed(2)+"–"+R.ff_hi.toFixed(2)+"%");
+ if(R.effr!=null)bits.push("EFFR "+p2(R.effr)+" ("+fdt(R.effr_date,{year:undefined})+")");
+ if(R.sofr!=null)bits.push("SOFR "+p2(R.sofr)+" ("+fdt(R.sofr_date,{year:undefined})+")");
+ if(R.tips10!=null)bits.push("10-year real (TIPS) yield "+p2(R.tips10)+" ("+fdt(R.tips_date,{year:undefined})+")");
+ if(R.be10!=null)bits.push("10-year breakeven inflation "+p2(R.be10));
+ document.getElementById("ratesNote").textContent=bits.length?"Latest related rates: "+bits.join(", ")+". Source: FRED.":"";
+ var F=TD.fdic||{};
+ document.getElementById("cdSub").textContent="Top nationally available CD APYs checked "+CDS.checked+", against FDIC national averages"+(F.month?" for "+fdt(F.month,{day:undefined}):"")+". Shopping around matters"+(F.m12?": the best 1-year CD pays about "+(parseFloat(CDS.rows[1][1])/F.m12).toFixed(1)+"× the national average.":".");
+ document.getElementById("cdBody").innerHTML=CDS.rows.map(function(r){var t=C(r[4]);return "<tr><td>"+r[0]+"</td><td class='num'>"+r[1]+"</td><td>"+r[2]+"</td><td class='hideM'>"+(r[3]&&F[r[3]]!=null?F[r[3]].toFixed(2)+"%":"—")+"</td><td class='num'>"+(t?p2(t.y)+(r[0]==="15–18 months"?" (2Y)":""):"—")+"</td></tr>"}).join("");
+ // I-bond
+ var I=IBOND;document.getElementById("ibPill").textContent=I.period;document.getElementById("ibBig").textContent=I.composite.toFixed(2)+"%";
+ document.getElementById("ibRate2").textContent=I.composite.toFixed(2)+"%";
+ document.getElementById("ibSub").textContent="Composite rate for Series I bonds issued "+I.period+" — "+(I.composite>I.prior?"up":"down")+" from "+I.prior.toFixed(2)+"% in the prior six months. "+I.fixedNote;
+ var cross=Math.round((I.composite-I.fixed-2*I.semi)*100)/100;
+ document.getElementById("ibBar").innerHTML='<div style="background:#b97a0f;flex:'+I.fixed+'">Fixed '+I.fixed.toFixed(2)+'%</div><div style="background:#0b7a6e;flex:'+(2*I.semi)+'">Inflation '+(2*I.semi).toFixed(2)+'%</div><div style="background:#35526f;flex:.28">+</div>';
+ document.getElementById("ibFormula").textContent="Formula: fixed + (2 × semiannual inflation) + (fixed × semiannual inflation) = "+I.fixed.toFixed(2)+"% + "+(2*I.semi).toFixed(2)+"% + "+cross.toFixed(2)+"% = "+I.composite.toFixed(2)+"%. "+I.cpiNote;
+ document.getElementById("ibOlder").textContent=I.older;document.getElementById("ibEE").textContent=I.ee;
+ var today=new Date().toISOString().slice(0,10);
+ if(today>I.end){var s=document.getElementById("ibStale");s.hidden=false;s.textContent="Treasury announces new savings-bond rates every May 1 and November 1. The rate above applied through "+fdt(I.end)+"; check TreasuryDirect for the current rate.";}
+ document.getElementById("faq1").textContent="Treasury resets savings-bond rates every May 1 and November 1. Bonds bought during "+I.period+" get the "+I.composite.toFixed(2)+"% composite for their first six months and keep the "+I.fixed.toFixed(2)+"% fixed rate for life; the inflation component resets on each bond's own six-month anniversary.";
+ document.getElementById("faq2").textContent="Demand for the 30-year from pension funds and insurers, plus lower liquidity in the 20-year, has often kept the 20-year yield above the 30-year. On "+D+" the 20-year was "+p2(t20.y)+" and the 30-year "+p2(t30.y)+".";
+ document.getElementById("faq3").textContent="On headline rate alone at this snapshot: I-bond "+I.composite.toFixed(2)+"% (but locked 12 months, $10k cap), 1-year Treasury "+p2(t1y.y)+", top 1-year CD "+CDS.rows[1][1]+". After state tax, Treasuries and I-bonds gain an edge in high-tax states; CDs win on FDIC insurance simplicity and no purchase cap.";
+ document.getElementById("faq4").textContent="Yields are the "+D+" close (Treasury publishes after each business day's close and this page refreshes automatically every weekday evening). The I-bond rate covers purchases during "+I.period+", and CD APYs were checked "+CDS.checked+". Confirm live figures at the sources below before acting.";
+})();
+function bp(v){if(v===null)return "—";var s=v>0?"+"+v:(v<0?"−"+Math.abs(v):"0");return '<span class="'+(v<0?"down":"up")+'">'+s+' bp</span>';}
+document.getElementById("tbody").innerHTML=CURVE.map(function(r){
+return "<tr><td>"+r.label+"</td><td class='num'>"+r.y.toFixed(2)+"%</td><td>"+bp(r.d1)+"</td><td>"+bp(r.dm)+"</td><td class='hideM'>"+bp(r.dy)+"</td></tr>";}).join("");
+
+function draw(cmp){
+ var W=860,H=340,L=52,R=16,T=18,B=42;
+ var vals=CURVE.map(function(r){return r.y;});
+ CURVE.forEach(function(r){var d=cmp==="month"?r.dm:(cmp==="year"?r.dy:null);if(d!==null)vals.push(r.y-d/100);});
+ var lo=Math.floor((Math.min.apply(null,vals)-0.12)*4)/4, hi=Math.ceil((Math.max.apply(null,vals)+0.12)*4)/4;
+ var x=function(yrs){return L+(Math.log(yrs)-Math.log(1/12))/(Math.log(30)-Math.log(1/12))*(W-L-R);};
+ var yy=function(v){return T+(hi-v)/(hi-lo)*(H-T-B);};
+ var s='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
+ for(var g=lo;g<=hi+0.001;g+=0.25){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy(g)+'" y2="'+yy(g)+'" stroke="currentColor" opacity=".14"/><text x="'+(L-8)+'" y="'+(yy(g)+4)+'" text-anchor="end" font-size="12" fill="currentColor" opacity=".65">'+g.toFixed(1)+'%</text>';}
+ function line(get,color,dash){
+   var pts=CURVE.filter(function(r){return get(r)!==null;}).map(function(r){return x(r.yrs).toFixed(1)+","+yy(get(r)).toFixed(1);}).join(" ");
+   var out='<polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round"'+(dash?' stroke-dasharray="6 5"':'')+'/>';
+   CURVE.forEach(function(r){var v=get(r);if(v!==null)out+='<circle cx="'+x(r.yrs)+'" cy="'+yy(v)+'" r="4" fill="'+color+'"><title>'+r.label+": "+v.toFixed(2)+'%</title></circle>';});
+   return out;}
+ if(cmp!=="none")s+=line(function(r){var d=cmp==="month"?r.dm:r.dy;return d===null?null:r.y-d/100;},"#b97a0f",true);
+ s+=line(function(r){return r.y;},"#0b7a6e",false);
+ CURVE.forEach(function(r){s+='<text x="'+x(r.yrs)+'" y="'+(H-14)+'" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">'+r.label+'</text>';});
+ s+='</svg>';
+ document.getElementById("chart").innerHTML=s;
+ var lg=document.getElementById("cmpLegend");
+ if(cmp==="none"){lg.hidden=true;}else{lg.hidden=false;document.getElementById("cmpName").textContent=cmp==="month"?"About 1 month earlier":"About 1 year earlier";}
+}
+draw("none");
+document.querySelectorAll("[data-cmp]").forEach(function(b){b.addEventListener("click",function(){
+ document.querySelectorAll("[data-cmp]").forEach(function(o){o.setAttribute("aria-pressed","false");});
+ b.setAttribute("aria-pressed","true");draw(b.dataset.cmp);});});
+
+function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calc1(){var a=parseFloat(document.getElementById("amt1").value)||0;
+ document.getElementById("ibOut").textContent=money(a*IBOND.composite/100/2)+" on "+money(a);}
+function calc2(){var a=parseFloat(document.getElementById("amt2").value)||0;
+ var y1=C("1Y").y,F=TD.fdic||{},cd=parseFloat(CDS.rows[1][1]);
+ var rows=[["New I-bond ("+IBOND.composite.toFixed(2)+"% composite, annualized)",IBOND.composite/100],["1-year Treasury ("+y1.toFixed(2)+"%)",y1/100],["Top 1-year CD — "+CDS.rows[1][2]+" ("+cd.toFixed(2)+"% APY)",cd/100]];
+ if(F.m12!=null)rows.push(["FDIC average 1-year CD ("+F.m12.toFixed(2)+"%)",F.m12/100]);
+ document.getElementById("earn").innerHTML=rows.map(function(r){
+  return "<tr><td style='text-align:left'>"+r[0]+"</td><td class='num'>"+money(a*r[1])+"</td></tr>";}).join("");}
+document.getElementById("amt1").addEventListener("input",calc1);
+document.getElementById("amt2").addEventListener("input",calc2);
+calc1();calc2();
+</script><!--SITEKIT:FOOT:START--><footer class="sk-foot" aria-label="Site links"><nav><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav><p>&copy; 2026 DRV Staffing LLC. Data: U.S. Treasury, FRED, TreasuryDirect. Not financial advice.</p></footer><script>(function(){var F='__skv';function sync(t){try{t[F]=t.value}catch(e){}}
+document.addEventListener('input',function(e){sync(e.target)},true);
+document.addEventListener('change',function(e){var t=e.target;if(!t||t.tagName==='SELECT'||!('value' in t))return;if(t[F]!==t.value){sync(t);t.dispatchEvent(new Event('input',{bubbles:true}))}},true);
+function replay(){var els=document.querySelectorAll('input,select,textarea');for(var i=0;i<els.length;i++){var t=els[i],d=false;
+if(t.type==='checkbox'||t.type==='radio'){d=t.checked!==t.defaultChecked}else if(t.tagName==='SELECT'){for(var j=0;j<t.options.length;j++){if(t.options[j].selected!==t.options[j].defaultSelected){d=true;break}}}else if(t.type!=='hidden'&&t.type!=='file'){d=t.value!==t.defaultValue}
+if(d){sync(t);t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}}}
+window.addEventListener('pageshow',function(){setTimeout(replay,0)});})();</script><!--SITEKIT:FOOT:END-->
+</body></html>

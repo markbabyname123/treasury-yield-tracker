@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://treasury-yield-tracker.pages.dev/sitemap.xml

@@ -1,0 +1,54 @@
+{
+  "publisher": "DRV Staffing LLC",
+  "contact_email": "daniel@drvstaffing.com",
+  "adsense_client": "ca-pub-XXXXXXXXXXXXXXXX",
+  "adsense_slots": {
+    "top": "",
+    "mid": "",
+    "bottom": ""
+  },
+  "legal_date": "2026-12-08",
+  "name": "Treasury Yield Tracker",
+  "slug": "treasury-yield-tracker",
+  "site_url": "https://treasury-yield-tracker.pages.dev",
+  "ga4_id": "G-FCSZXNRKFS",
+  "indexnow_key": "e1e5134c6f29fb5eb5e3f3e27b575c0e",
+  "description": "Today's U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the best CD rates. Updated every business day.",
+  "og_tagline": "Treasury yield curve, I-bond rate and CD comparison, updated every business day",
+  "theme_color": "#0b7a6e",
+  "favicon_text": "%",
+  "jsonld_type": "WebApplication",
+  "app_category": "FinanceApplication",
+  "changefreq": "daily",
+  "about_paras": [
+    "Treasury Yield Tracker shows the official U.S. Treasury par yield curve for every maturity from 1 month to 30 years, how it has moved over the past day, month and year, and what that means for savers.",
+    "It also tracks the current Series I savings bond rate and compares Treasuries with top nationally available CD rates and the FDIC national averages, with calculators for what your money would earn."
+  ],
+  "sources": [
+    {
+      "name": "U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "note": "official yields, public domain"
+    },
+    {
+      "name": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/",
+      "note": "fed funds target range, EFFR, SOFR, 10-year TIPS yield and breakeven inflation, FDIC national CD rates"
+    },
+    {
+      "name": "TreasuryDirect",
+      "url": "https://www.treasurydirect.gov/savings-bonds/i-bonds/i-bonds-interest-rates/",
+      "note": "Series I savings bond rates (updated by hand each May 1 and Nov 1)"
+    },
+    {
+      "name": "Bank websites via fininfoblog.com and bythemath.com",
+      "url": "https://fininfoblog.com/best-cd-rates/",
+      "note": "top CD APYs (dated snapshot; confirm with the bank)"
+    }
+  ],
+  "update_note": "Treasury yields and the related rates refresh automatically every weekday evening after Treasury publishes the day's curve. The I-bond rate is updated each May 1 and November 1, and the top CD rates show the date they were checked.",
+  "disclaimer": "Educational information only, not financial advice. Rates change daily; verify before buying.",
+  "footer_note": "Data: U.S. Treasury, FRED, TreasuryDirect. Not financial advice.",
+  "privacy_thirdparty": "All rates are fetched by our build server and stored in the page, so your browser does not contact Treasury or FRED when you visit. The calculators run entirely in your browser.",
+  "data_date": "2026-12-08"
+}
