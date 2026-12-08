@@ -2,7 +2,7 @@
 
 Today's U.S. Treasury yields from 1 month to 30 years, the yield curve versus a month and a year ago, the current I-bond rate, and Treasuries compared with the FDIC national average CD rates. Updated every business day.
 
-- Live: https://treasury-yield-tracker.pages.dev/  (Cloudflare Pages project `treasury-yield-tracker`, account c52d4a99df796c54e477605f02dbfcf8)
+- Live: https://treasuryyieldtracker.com/  (Cloudflare Pages project `treasury-yield-tracker`, account c52d4a99df796c54e477605f02dbfcf8)
 - Owner: DRV Staffing LLC (Daniel Vahab). Cost: $0 (GitHub Actions free minutes + Cloudflare Pages free tier).
 - Updates: GitHub Actions workflow `.github/workflows/update.yml`, every weekday evening, plus a manual **Run workflow** button (Actions tab). It refreshes the data, rebuilds and redeploys. Nothing depends on any personal computer or assistant.
 
