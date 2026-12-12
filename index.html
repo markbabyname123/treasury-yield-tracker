@@ -65,12 +65,12 @@ a{color:var(--teal);font-weight:650}.sources{font-size:13px;color:var(--mut)}foo
 </head><body><div class="wrap">
 <header class="hero">
 <div class="kicker">Treasury yields · I-bonds · CDs</div>
-<h1 id="heroH1">The 10-year pays 5.01%. New I-bonds pay 5.51%.</h1>
+<h1 id="heroH1"><!--PR-->The 10-year pays 4.88%. New I-bonds pay 5.51%.<!--/PR--></h1>
 <p class="lede">A dated snapshot of the U.S. Treasury par yield curve, the current Series I savings bond rate, and how both stack up against the FDIC national average CD rates — with calculators to run your own amount.</p>
-<span class="asof" id="asof">Snapshot: Dec 8, 2026 · Yields at Dec 7, 2026 close · I-bond rate for Nov 1, 2026–Apr 30, 2027</span>
+<span class="asof" id="asof"><!--PR-->Updated Dec 12, 2026 · Yields at Dec 11, 2026 close · I-bond rate for Nov 1, 2026 – Apr 30, 2027<!--/PR--></span>
 </header>
 
-<div class="kpis" id="kpis"></div>
+<div class="kpis" id="kpis"><!--PR--><div class="kpi"><span>10-year Treasury</span><b>4.88%</b><em>−5 bp on the day</em></div><div class="kpi"><span>2-year Treasury</span><b>4.74%</b><em>10Y–2Y spread +14 bp</em></div><div class="kpi"><span>New I-bond composite</span><b>5.51%</b><em>1.40% fixed + 4.08% inflation</em></div><div class="kpi"><span>FDIC average 5-year CD</span><b>1.44%</b><em>FDIC national rate</em></div><!--/PR--></div>
 <!--SITEKIT:AD-top:START--><!-- AdSense slot "top": hidden until adsense_client in site.config.json is a real ca-pub ID AND adsense_slots.top has a display-unit slot ID. --><div class="sk-ad" data-ad-slot-name="top" hidden aria-hidden="true"></div><!--SITEKIT:AD-top:END-->
 
 <section aria-labelledby="curve">
@@ -82,18 +82,18 @@ a{color:var(--teal);font-weight:650}.sources{font-size:13px;color:var(--mut)}foo
 <button data-cmp="year" aria-pressed="false">vs 1 year ago</button>
 </div>
 <div id="chart" role="img" aria-label="Line chart of Treasury par yields by maturity"></div>
-<div class="legend"><span><span class="dot" style="background:#0b7a6e"></span><span id="legDate"></span></span><span id="cmpLegend" hidden><span class="dot" style="background:#b97a0f"></span><span id="cmpName"></span></span><span>X-axis: maturity (log scale) · Y-axis: par yield %</span></div>
+<div class="legend"><span><span class="dot" style="background:#0b7a6e"></span><span id="legDate"><!--PR-->Dec 11, 2026<!--/PR--></span></span><span id="cmpLegend" hidden><span class="dot" style="background:#b97a0f"></span><span id="cmpName"></span></span><span>X-axis: maturity (log scale) · Y-axis: par yield %</span></div>
 
-<table aria-label="Treasury yields by maturity"><thead><tr><th>Maturity</th><th>Yield</th><th>1 day</th><th>1 month</th><th class="hideM">1 year</th></tr></thead><tbody id="tbody"></tbody></table>
+<table aria-label="Treasury yields by maturity"><thead><tr><th>Maturity</th><th>Yield</th><th>1 day</th><th>1 month</th><th class="hideM">1 year</th></tr></thead><tbody id="tbody"><!--PR--><tr><td><a href="/rates/1-month-treasury-rate/">1M</a></td><td class='num'>4.29%</td><td><span class="up">0 bp</span></td><td><span class="up">+24 bp</span></td><td class='hideM'><span class="up">+52 bp</span></td></tr><tr><td><a href="/rates/2-month-treasury-rate/">2M</a></td><td class='num'>4.38%</td><td><span class="up">0 bp</span></td><td><span class="up">+17 bp</span></td><td class='hideM'><span class="up">+62 bp</span></td></tr><tr><td><a href="/rates/3-month-treasury-rate/">3M</a></td><td class='num'>4.37%</td><td><span class="up">+1 bp</span></td><td><span class="up">+7 bp</span></td><td class='hideM'><span class="up">+71 bp</span></td></tr><tr><td><a href="/rates/4-month-treasury-rate/">4M</a></td><td class='num'>4.47%</td><td><span class="up">0 bp</span></td><td><span class="up">+19 bp</span></td><td class='hideM'><span class="up">+80 bp</span></td></tr><tr><td><a href="/rates/6-month-treasury-rate/">6M</a></td><td class='num'>4.55%</td><td><span class="up">+1 bp</span></td><td><span class="up">+17 bp</span></td><td class='hideM'><span class="up">+93 bp</span></td></tr><tr><td><a href="/rates/1-year-treasury-rate/">1Y</a></td><td class='num'>4.69%</td><td><span class="down">−1 bp</span></td><td><span class="up">+13 bp</span></td><td class='hideM'><span class="up">+113 bp</span></td></tr><tr><td><a href="/rates/2-year-treasury-rate/">2Y</a></td><td class='num'>4.74%</td><td><span class="down">−4 bp</span></td><td><span class="up">+1 bp</span></td><td class='hideM'><span class="up">+122 bp</span></td></tr><tr><td><a href="/rates/3-year-treasury-rate/">3Y</a></td><td class='num'>4.72%</td><td><span class="down">−3 bp</span></td><td><span class="down">−2 bp</span></td><td class='hideM'><span class="up">+117 bp</span></td></tr><tr><td><a href="/rates/5-year-treasury-rate/">5Y</a></td><td class='num'>4.73%</td><td><span class="down">−5 bp</span></td><td><span class="down">−8 bp</span></td><td class='hideM'><span class="up">+101 bp</span></td></tr><tr><td><a href="/rates/7-year-treasury-rate/">7Y</a></td><td class='num'>4.80%</td><td><span class="down">−4 bp</span></td><td><span class="down">−9 bp</span></td><td class='hideM'><span class="up">+89 bp</span></td></tr><tr><td><a href="/rates/10-year-treasury-rate/">10Y</a></td><td class='num'>4.88%</td><td><span class="down">−5 bp</span></td><td><span class="down">−10 bp</span></td><td class='hideM'><span class="up">+74 bp</span></td></tr><tr><td><a href="/rates/20-year-treasury-rate/">20Y</a></td><td class='num'>5.30%</td><td><span class="down">−5 bp</span></td><td><span class="down">−9 bp</span></td><td class='hideM'><span class="up">+55 bp</span></td></tr><tr><td><a href="/rates/30-year-treasury-rate/">30Y</a></td><td class='num'>5.26%</td><td><span class="down">−4 bp</span></td><td><span class="down">−9 bp</span></td><td class='hideM'><span class="up">+47 bp</span></td></tr><!--/PR--></tbody></table>
 <p class="note">Changes in basis points (100 bp = 1 percentage point) versus the previous business day, about one month earlier and about one year earlier. “—” where Treasury did not publish that maturity on the comparison date. Source: U.S. Treasury Daily Treasury Par Yield Curve Rates.</p>
 </section>
 
 <div class="grid2">
 <section aria-labelledby="ibond">
-<span class="pill" id="ibPill"></span>
+<span class="pill" id="ibPill"><!--PR-->Nov 1, 2026 – Apr 30, 2027<!--/PR--></span>
 <h2 id="ibond" style="margin-top:10px">I-bond rate</h2>
-<div class="big amber" id="ibBig"></div>
-<p class="sub" id="ibSub"></p>
+<div class="big amber" id="ibBig"><!--PR-->5.51%<!--/PR--></div>
+<p class="sub" id="ibSub"><!--PR-->Composite rate for Series I bonds issued Nov 1, 2026 – Apr 30, 2027 — up from 4.26% in the prior six months. The fixed rate of 1.40% is the highest since November 2006 and stays with the bond for its 30-year life.<!--/PR--></p>
 <div class="bar" aria-hidden="true" id="ibBar"></div>
 <p class="note" id="ibFormula"></p>
 <p class="note" id="ibStale" hidden style="color:var(--red);font-weight:700"></p>
@@ -113,7 +113,7 @@ a{color:var(--teal);font-weight:650}.sources{font-size:13px;color:var(--mut)}foo
 <p class="sub" id="readSub"></p>
 <ul id="readList"></ul>
 <h3 style="margin-top:18px">Recent closes (main maturities)</h3>
-<table aria-label="Recent Treasury closes"><thead><tr><th>Date</th><th>3M</th><th>2Y</th><th>5Y</th><th>10Y</th><th>30Y</th></tr></thead><tbody id="recentBody"></tbody></table>
+<table aria-label="Recent Treasury closes"><thead><tr><th>Date</th><th>3M</th><th>2Y</th><th>5Y</th><th>10Y</th><th>30Y</th></tr></thead><tbody id="recentBody"><!--PR--><tr><td>Dec 11, 2026</td><td class='num'>4.37</td><td class='num'>4.74</td><td class='num'>4.73</td><td class='num'>4.88</td><td class='num'>5.26</td></tr><tr><td>Dec 10, 2026</td><td class='num'>4.36</td><td class='num'>4.78</td><td class='num'>4.78</td><td class='num'>4.93</td><td class='num'>5.30</td></tr><tr><td>Dec 9, 2026</td><td class='num'>4.38</td><td class='num'>4.78</td><td class='num'>4.78</td><td class='num'>4.92</td><td class='num'>5.31</td></tr><tr><td>Dec 8, 2026</td><td class='num'>4.37</td><td class='num'>4.83</td><td class='num'>4.85</td><td class='num'>5.01</td><td class='num'>5.38</td></tr><tr><td>Dec 7, 2026</td><td class='num'>4.37</td><td class='num'>4.79</td><td class='num'>4.84</td><td class='num'>5.01</td><td class='num'>5.37</td></tr><!--/PR--></tbody></table>
 <p class="note" id="ratesNote"></p>
 </section>
 </div>
@@ -121,7 +121,7 @@ a{color:var(--teal);font-weight:650}.sources{font-size:13px;color:var(--mut)}foo
 <section aria-labelledby="cd">
 <h2 id="cd">Treasuries vs I-bonds vs CDs</h2>
 <p class="sub" id="cdSub"></p>
-<table class="compare" aria-label="CD rate comparison"><thead><tr><th>Term</th><th>FDIC national average</th><th>Treasury</th></tr></thead><tbody id="cdBody"></tbody></table>
+<table class="compare" aria-label="CD rate comparison"><thead><tr><th>Term</th><th>FDIC national average</th><th>Treasury</th></tr></thead><tbody id="cdBody"><!--PR--><tr><td>6 months</td><td class='num'>1.40%</td><td class='num'>4.55%</td></tr><tr><td>1 year</td><td class='num'>1.81%</td><td class='num'>4.69%</td></tr><tr><td>5 years</td><td class='num'>1.44%</td><td class='num'>4.73%</td></tr><!--/PR--></tbody></table>
 <p class="note">The FDIC national average is the deposit-weighted average rate paid by insured banks and credit unions, published monthly by the FDIC; individual banks can pay more or less. Treasury yields are par yields at the latest close, not APYs; Treasury interest is exempt from state and local income tax, CD interest is not.</p>
 <div class="calc"><label for="amt2">Compare one year of earnings on</label>
 <input id="amt2" type="number" inputmode="decimal" min="0" step="500" value="10000">
@@ -131,6 +131,7 @@ a{color:var(--teal);font-weight:650}.sources{font-size:13px;color:var(--mut)}foo
 
 <!--SITEKIT:AD-mid:START--><!-- AdSense slot "mid": hidden until adsense_client in site.config.json is a real ca-pub ID AND adsense_slots.mid has a display-unit slot ID. --><div class="sk-ad" data-ad-slot-name="mid" hidden aria-hidden="true"></div><!--SITEKIT:AD-mid:END-->
 
+<!--ENTITY:LINKS:START--><section aria-label="Treasury rate pages"><h2>Treasury rates by maturity</h2><p class="links"><a href="/rates/1-month-treasury-rate/">1-Month Treasury rate</a> <a href="/rates/2-month-treasury-rate/">2-Month Treasury rate</a> <a href="/rates/3-month-treasury-rate/">3-Month Treasury rate</a> <a href="/rates/4-month-treasury-rate/">4-Month Treasury rate</a> <a href="/rates/6-month-treasury-rate/">6-Month Treasury rate</a> <a href="/rates/1-year-treasury-rate/">1-Year Treasury rate</a> <a href="/rates/2-year-treasury-rate/">2-Year Treasury rate</a> <a href="/rates/3-year-treasury-rate/">3-Year Treasury rate</a> <a href="/rates/5-year-treasury-rate/">5-Year Treasury rate</a> <a href="/rates/7-year-treasury-rate/">7-Year Treasury rate</a> <a href="/rates/10-year-treasury-rate/">10-Year Treasury rate</a> <a href="/rates/20-year-treasury-rate/">20-Year Treasury rate</a> <a href="/rates/30-year-treasury-rate/">30-Year Treasury rate</a></p><h2>Explainers</h2><p class="links"><a href="/yield-curve/">Treasury yield curve</a> <a href="/10-year-vs-2-year-spread/">10-year vs 2-year spread</a> <a href="/10-year-vs-3-month-spread/">10-year vs 3-month spread</a> <a href="/treasury-vs-cd-rates/">Treasuries vs CD rates</a> <a href="/i-bond-rate/">I-bond rate</a> <a href="/tips-breakeven-inflation-rate/">TIPS &amp; breakeven inflation</a> <a href="/fed-funds-rate-vs-treasury-yields/">Fed funds vs Treasury yields</a></p><p><a href="/rates/">All Treasury rate pages</a></p></section><!--ENTITY:LINKS:END-->
 <section aria-labelledby="faq"><h2 id="faq">Questions</h2>
 <details><summary>When does the I-bond rate change next?</summary><p id="faq1">Treasury resets savings-bond rates every May 1 and November 1. Bonds bought through Apr 30, 2027 get the 5.51% composite for their first six months and keep the 1.40% fixed rate for life; the inflation component resets on each bond's own six-month anniversary.</p></details>
 <details><summary>Why is the 20-year yield sometimes higher than the 30-year?</summary><p id="faq2">Demand for the 30-year from pension funds and insurers, plus lower liquidity in the 20-year, has kept the 20-year yield above the 30-year for years. On Dec 7 it was 5.41% vs 5.37%.</p></details>
